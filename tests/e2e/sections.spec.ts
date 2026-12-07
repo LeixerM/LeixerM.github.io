@@ -47,7 +47,8 @@ test('every experience entry is rendered', async ({ page }) => {
   for (const company of ['SONDA', 'Manpower Group', 'SQA S.A.']) {
     await expect(experience.getByText(company, { exact: true })).toBeVisible();
   }
-  await expect(entries.first()).toContainText('Presente');
+  await expect(entries.first()).toContainText('Nov 2025 – Dic 2026');
+  await expect(experience).not.toContainText('Presente');
 });
 
 const experienceEntries = [
@@ -61,7 +62,7 @@ const experienceEntries = [
       'Ejecución y mantenimiento de casos de prueba funcionales, smoke, regresión e integración.',
       'Pruebas de incapacidades médicas y contratos de afiliación EPS.',
     ],
-    tech: ['Playwright'],
+    tech: ['Playwright', 'Postman', 'SoapUI', 'Azure DevOps'],
     // A full-only highlight: kept in content, never rendered on the card.
     fullOnlyHighlight: 'Análisis de requerimientos funcionales para el diseño de casos de prueba.',
   },
