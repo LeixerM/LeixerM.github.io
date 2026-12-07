@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import ProcessStep from '../molecules/ProcessStep.astro';
+import { byOrder } from '../../lib/content';
+
+const steps = (await getCollection('process')).sort(byOrder);
+---
+
+<section id="proceso" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeader
+      eyebrow="Metodología"
+      title="Cómo pruebo"
+      lead="Del requerimiento al reporte: pruebas manuales y automatizadas en un mismo flujo de calidad."
+    />
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <li>
+            <ProcessStep entry={step} index={index + 1} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

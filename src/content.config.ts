@@ -98,4 +98,26 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { profile, experience, education, certifications, skills, projects };
+// Named to avoid shadowing the Node `process` global; exposed as the `process` collection.
+const processSteps = defineCollection({
+  loader: file('src/content/process.json'),
+  schema: z.object({
+    order: z.number().int(),
+    title: z.string(),
+    /** One sentence, Spanish, describing the step. */
+    description: z.string(),
+    /** QA scope of the step; rendered as a "QA Manual" / "QA Automation" tag. */
+    kind: z.enum(['manual', 'automation', 'both']),
+    tools: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = {
+  profile,
+  experience,
+  education,
+  certifications,
+  skills,
+  projects,
+  process: processSteps,
+};
