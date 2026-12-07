@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const anchors = [
+  { label: 'Proceso', id: 'proceso' },
   { label: 'Experiencia', id: 'experiencia' },
   { label: 'Habilidades', id: 'habilidades' },
   { label: 'Educación', id: 'educacion' },
@@ -19,6 +20,7 @@ test('nav links follow the page section order', async ({ page }) => {
   const sectionLinks = hrefs.filter((href) => href !== '#inicio');
   expect(sectionLinks).toEqual([
     '#proyectos',
+    '#proceso',
     '#experiencia',
     '#habilidades',
     '#educacion',

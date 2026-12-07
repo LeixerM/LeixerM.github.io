@@ -27,11 +27,12 @@ test('nav link "Proyectos" scrolls to #proyectos', async ({ page }) => {
   await expect(page.locator('section#proyectos').getByRole('heading', { level: 2 })).toBeInViewport();
 });
 
-test('projects section comes first after the hero, followed by Experiencia', async ({ page }) => {
+test('projects section comes first after the hero, followed by Proceso and Experiencia', async ({ page }) => {
   const ids = await page.locator('main section[id]').evaluateAll((nodes) => nodes.map((n) => n.id));
   expect(ids).toEqual([
     'inicio',
     'proyectos',
+    'proceso',
     'experiencia',
     'habilidades',
     'educacion',

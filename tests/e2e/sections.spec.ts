@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const sections = [
+  { id: 'proceso', heading: 'Cómo pruebo' },
   { id: 'experiencia', heading: 'Experiencia' },
   { id: 'habilidades', heading: 'Habilidades' },
   { id: 'educacion', heading: 'Educación' },
