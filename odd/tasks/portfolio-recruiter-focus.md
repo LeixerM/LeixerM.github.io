@@ -49,6 +49,8 @@ Strategy: ask-on-risk. Forecast ~350 authored lines plus 3 binary images. Push /
 - Running authored lines for the branch: ~370 (plus 3 PNGs), under the 400 delivery budget: single PR.
 - Open notes: Proceso and Experiencia are now adjacent plain-background sections (the alternating pattern breaks there; fixing it means touching other section organisms outside this scope). Serenity reports show fewer "tests" than the card counts (e.g. OrangeHRM report 3 vs card 6; DemoBlaze Serenity 5 vs card 23 incl. Karate) because Serenity counts scenarios; card counts were not changed.
 
+- Parent fix 3de93d0: section backgrounds re-alternated (inicio plain, proyectos alt, proceso plain, experiencia alt, habilidades plain, educacion alt, certificaciones plain, contacto alt). `npm run check` 0 errors; `npm run test:e2e` 39 passed (parent spot check). Screenshots 1366 dark reviewed: hero, facts row, proyectos, proceso.
+
 ## Next step
 
 User review of the branch; push / PR / merge are user decisions. Video (point 3) deferred.
