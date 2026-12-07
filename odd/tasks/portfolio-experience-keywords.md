@@ -50,6 +50,8 @@ Strategy: ask-on-risk. Forecast ~150 authored lines (under budget). Push / PR / 
 - 2026-12-07 E1 checks: `npm run check` 0 errors, 0 warnings, 0 hints (36 files); `npm run build` Complete (1 page); `npm run test:e2e` 32 passed.
 - 2026-12-07 Parent spot check: `npm run test:e2e` 32 passed. Screenshots 1366 and 375 dark reviewed: sector tags, summary, 3 bullets and tech tags render without overflow. RDD assess (main..HEAD, committed-only, untracked .atl/ and CV PDF excluded): medium (executable change ExperienceCard.astro), 174 lines, review_due=false (`under_budget`).
 
+- 2026-12-07 User update: SONDA ended Dec 2026; tech adds Postman, SoapUI, Azure DevOps. RED 68490be: sections.spec 2 failed / 11 passed. GREEN c3301d5: `npm run check` 0 errors; `npm run test:e2e` 32 passed.
+
 ## Next step
 
 User review of the cards; push / PR are user decisions.
