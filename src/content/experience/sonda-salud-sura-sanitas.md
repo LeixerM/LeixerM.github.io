@@ -3,7 +3,7 @@ company: SONDA
 role: Analista QA
 project: Proyecto Salud Sura-Sanitas
 start: 2025-11-01
-end: null
+end: 2026-12-01
 order: 1
 sectors:
   - Salud
@@ -19,4 +19,7 @@ highlights:
   - Pruebas orientadas a incapacidades médicas y contratos de afiliación EPS.
 tech:
   - Playwright
+  - Postman
+  - SoapUI
+  - Azure DevOps
 ---
