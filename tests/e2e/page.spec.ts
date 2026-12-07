@@ -5,8 +5,11 @@ const CV_PATH = '/cv/leixer-molina-cv.pdf';
 test('page declares Spanish language and SEO metadata', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page).toHaveTitle(/Leixer Molina/);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S{10,}/);
+  await expect(page).toHaveTitle('Leixer Molina | QA Manual & QA Automation · ISTQB');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /QA Manual.*QA Automation.*ISTQB/,
+  );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Leixer/);
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /\S/);
 });
