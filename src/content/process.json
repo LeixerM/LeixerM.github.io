@@ -27,7 +27,7 @@
     "id": "gestion-defectos",
     "order": 4,
     "title": "Gestión de defectos",
-    "description": "Registro, documento y hago seguimiento de los defectos hasta su cierre.",
+    "description": "Registro, documento y hago seguimiento de los defectos encontrados.",
     "kind": "manual",
     "tools": ["Jira", "Azure DevOps", "Trello"]
   },
