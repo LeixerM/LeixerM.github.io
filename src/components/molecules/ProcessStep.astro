@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tag from '../atoms/Tag.astro';
+
+interface Props {
+  entry: CollectionEntry<'process'>;
+  /** Position in the list (1-based), shown as the step number. */
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const { title, description, kind, tools } = entry.data;
+
+const scopeLabels: Record<typeof kind, string> = {
+  manual: 'QA Manual',
+  automation: 'QA Automation',
+  both: 'Manual + Automation',
+};
+---
+
+<article
+  data-testid="process-step"
+  class="flex h-full flex-col rounded-card border border-border bg-surface/70 p-6 shadow-card backdrop-blur-sm transition-[border-color,box-shadow] hover:border-primary/60 hover:shadow-glow-cold"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <span class="font-display text-3xl leading-none font-bold tracking-display text-accent">
+      {String(index).padStart(2, '0')}
+    </span>
+    <span data-testid="process-scope">
+      <Tag tone={kind === 'manual' ? 'neutral' : 'primary'}>{scopeLabels[kind]}</Tag>
+    </span>
+  </div>
+  <h3 class="mt-4 text-lg leading-snug font-semibold tracking-wide text-text uppercase">{title}</h3>
+  <p class="mt-2 text-muted">{description}</p>
+  {
+    tools.length > 0 && (
+      <ul class="mt-auto flex flex-wrap gap-2 pt-5" aria-label={`Herramientas de ${title}`}>
+        {tools.map((tool) => (
+          <li>
+            <Tag>{tool}</Tag>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

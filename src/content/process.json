@@ -1,0 +1,50 @@
+[
+  {
+    "id": "analisis-requerimientos",
+    "order": 1,
+    "title": "Análisis de requerimientos",
+    "description": "Defino escenarios y casos de prueba a partir de los requerimientos funcionales.",
+    "kind": "manual",
+    "tools": []
+  },
+  {
+    "id": "diseno-ejecucion",
+    "order": 2,
+    "title": "Diseño y ejecución",
+    "description": "Diseño y ejecuto pruebas funcionales, smoke, de regresión e integración en UI, API y móvil.",
+    "kind": "manual",
+    "tools": []
+  },
+  {
+    "id": "datos-servicios",
+    "order": 3,
+    "title": "Datos y servicios",
+    "description": "Genero data de prueba con SQL y valido APIs REST y SOAP.",
+    "kind": "both",
+    "tools": ["SQL", "Postman", "SoapUI"]
+  },
+  {
+    "id": "gestion-defectos",
+    "order": 4,
+    "title": "Gestión de defectos",
+    "description": "Registro, documento y hago seguimiento de los defectos encontrados.",
+    "kind": "manual",
+    "tools": ["Jira", "Azure DevOps", "Trello"]
+  },
+  {
+    "id": "automatizacion",
+    "order": 5,
+    "title": "Automatización",
+    "description": "Automatizo pruebas de UI y API con patrones mantenibles.",
+    "kind": "automation",
+    "tools": ["Playwright", "Serenity BDD", "Screenplay", "Cucumber", "Karate"]
+  },
+  {
+    "id": "ci-agil",
+    "order": 6,
+    "title": "Integración continua y trabajo ágil",
+    "description": "Ejecuto las pruebas en CI con reportes legibles, dentro de equipos Scrum.",
+    "kind": "automation",
+    "tools": ["Jenkins", "GitHub Actions", "Scrum"]
+  }
+]

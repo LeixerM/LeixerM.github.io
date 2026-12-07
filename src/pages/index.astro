@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/organisms/Hero.astro';
 import ExperienceSection from '../components/organisms/ExperienceSection.astro';
 import ProjectsSection from '../components/organisms/ProjectsSection.astro';
+import ProcessSection from '../components/organisms/ProcessSection.astro';
 import SkillsSection from '../components/organisms/SkillsSection.astro';
 import EducationSection from '../components/organisms/EducationSection.astro';
 import CertificationsSection from '../components/organisms/CertificationsSection.astro';
@@ -16,6 +17,7 @@ const { seo, displayName } = await getProfile();
 <BaseLayout title={seo.title} description={seo.description} brand={displayName}>
   <Hero />
   <ProjectsSection />
+  <ProcessSection />
   <ExperienceSection />
   <SkillsSection />
   <EducationSection />

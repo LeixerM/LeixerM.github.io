@@ -27,11 +27,12 @@ test('nav link "Proyectos" scrolls to #proyectos', async ({ page }) => {
   await expect(page.locator('section#proyectos').getByRole('heading', { level: 2 })).toBeInViewport();
 });
 
-test('projects section comes first after the hero, followed by Experiencia', async ({ page }) => {
+test('projects section comes first after the hero, followed by Proceso and Experiencia', async ({ page }) => {
   const ids = await page.locator('main section[id]').evaluateAll((nodes) => nodes.map((n) => n.id));
   expect(ids).toEqual([
     'inicio',
     'proyectos',
+    'proceso',
     'experiencia',
     'habilidades',
     'educacion',
@@ -57,7 +58,7 @@ test('each card links to its code and its live report', async ({ page }) => {
       'href',
       `https://github.com/LeixerM/${project.repo}`,
     );
-    await expect(card.getByRole('link', { name: /reporte/i })).toHaveAttribute(
+    await expect(card.getByRole('link', { name: /^ver reporte en vivo/i })).toHaveAttribute(
       'href',
       new RegExp(`^https://leixerm\\.github\\.io/${project.repo}/?$`),
     );
@@ -71,6 +72,30 @@ test('project external links open in a new tab safely', async ({ page }) => {
     await expect(link).toHaveAttribute('target', '_blank');
     const rel = (await link.getAttribute('rel')) ?? '';
     expect(rel.split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+  }
+});
+
+test('each card shows a loaded screenshot of its report, linked to the live report', async ({
+  page,
+}) => {
+  const cards = page.locator('section#proyectos').getByTestId('project-card');
+  for (const [index, project] of projects.entries()) {
+    const card = cards.nth(index);
+    const title = (await card.getByRole('heading', { level: 3 }).textContent())?.trim() ?? '';
+    const image = card.getByRole('img', { name: `Reporte de pruebas de ${title}` });
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toBeVisible();
+    await expect(image).toHaveAttribute('loading', 'lazy');
+    await expect(image).toHaveAttribute('src', /\.webp$/);
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+      .toBeGreaterThan(0);
+    const link = card.getByTestId('project-report-preview');
+    await expect(link).toHaveAttribute(
+      'href',
+      new RegExp(`^https://leixerm\\.github\\.io/${project.repo}/?$`),
+    );
+    await expect(link).toHaveAttribute('aria-label', /reporte de pruebas/i);
   }
 });
 

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const sections = [
+  { id: 'proceso', heading: 'Cómo pruebo' },
   { id: 'experiencia', heading: 'Experiencia' },
   { id: 'habilidades', heading: 'Habilidades' },
   { id: 'educacion', heading: 'Educación' },
@@ -21,6 +22,27 @@ test('hero shows the name as h1, a level-2 heading and the call to action button
   await expect(hero.getByRole('heading', { level: 2 })).toBeVisible();
   await expect(hero.getByRole('link', { name: /contactar/i })).toBeVisible();
   await expect(hero.getByRole('link', { name: /descargar cv/i })).toBeVisible();
+});
+
+test('hero is oriented to QA Manual and QA Automation roles', async ({ page }) => {
+  const hero = page.locator('section#inicio');
+  await expect(hero.getByRole('heading', { level: 2 })).toHaveText('QA Manual & QA Automation');
+  await expect(hero).toContainText('Ingeniero de Software certificado ISTQB CTFL 4.0');
+  const reports = hero.getByRole('link', { name: /ver reportes de pruebas/i });
+  await expect(reports).toBeVisible();
+  await expect(reports).toHaveAttribute('href', '#proyectos');
+});
+
+test('hero shows three key facts: experience, ISTQB and automated tests', async ({ page }) => {
+  const facts = page.locator('section#inicio').getByTestId('hero-fact');
+  await expect(facts).toHaveCount(3);
+  await expect(facts.nth(0)).toContainText('5+');
+  await expect(facts.nth(0)).toContainText(/banca, telecomunicaciones y salud/i);
+  await expect(facts.nth(1)).toContainText('ISTQB');
+  await expect(facts.nth(1)).toContainText('CTFL 4.0');
+  // 23 + 13 + 6 automated tests across the published projects.
+  await expect(facts.nth(2)).toContainText('42');
+  await expect(facts.nth(2)).toContainText(/pruebas automatizadas/i);
 });
 
 test('hero shows the profile photo, fully loaded', async ({ page }) => {
