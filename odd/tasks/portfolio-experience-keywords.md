@@ -48,6 +48,7 @@ Strategy: ask-on-risk. Forecast ~150 authored lines (under budget). Push / PR / 
 - 2026-12-07 E1 RED `afe51eb` test(e2e): expect sector tags and key highlights in experience. `npx playwright test tests/e2e/sections.spec.ts`: 1 failed (no "Sectores" list), 12 passed.
 - 2026-12-07 E1 GREEN `b7ffff9` feat(experience): add sectors and key highlights for keyword-rich cards. Schema adds `sectors` (min 1) and `keyHighlights` (length 3); content summaries/key highlights use only facts already in `highlights`; tech adds Google Suite (Manpower) and REST, SOAP (SQA). Sector tags use Tag tone `primary`; full `highlights` still not rendered.
 - 2026-12-07 E1 checks: `npm run check` 0 errors, 0 warnings, 0 hints (36 files); `npm run build` Complete (1 page); `npm run test:e2e` 32 passed.
+- 2026-12-07 Parent spot check: `npm run test:e2e` 32 passed. Screenshots 1366 and 375 dark reviewed: sector tags, summary, 3 bullets and tech tags render without overflow. RDD assess (main..HEAD, committed-only, untracked .atl/ and CV PDF excluded): medium (executable change ExperienceCard.astro), 174 lines, review_due=false (`under_budget`).
 
 ## Next step
 
