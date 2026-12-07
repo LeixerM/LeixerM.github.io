@@ -37,8 +37,13 @@ const experience = defineCollection({
     /** `null` means the position is current. */
     end: z.coerce.date().nullable().default(null),
     order: z.number().int(),
-    /** One-sentence summary shown on the card; `highlights` stay in content but are not rendered. */
+    /** Industry sectors, rendered as tags under the company line. */
+    sectors: z.array(z.string()).min(1),
+    /** Keyword-rich summary shown on the card (one or two sentences). */
     summary: z.string(),
+    /** Exactly three curated highlights rendered on the card as a bullet list. */
+    keyHighlights: z.array(z.string()).length(3),
+    /** Full CV highlights; kept in content but not rendered on the card. */
     highlights: z.array(z.string()).min(1),
     tech: z.array(z.string()).default([]),
   }),

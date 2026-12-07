@@ -47,43 +47,79 @@ test('every experience entry is rendered', async ({ page }) => {
   for (const company of ['SONDA', 'Manpower Group', 'SQA S.A.']) {
     await expect(experience.getByText(company, { exact: true })).toBeVisible();
   }
-  await expect(entries.first()).toContainText('Presente');
+  await expect(entries.first()).toContainText('Nov 2025 – Dic 2026');
+  await expect(experience).not.toContainText('Presente');
 });
 
-const experienceSummaries = [
+const experienceEntries = [
   {
     company: 'SONDA',
+    sectors: ['Salud'],
     summary:
-      'Pruebas funcionales y de regresión en el sector salud, con automatización en Playwright para generar datos de prueba y validar reglas de negocio.',
-    highlight: 'Pruebas orientadas a incapacidades médicas y contratos de afiliación EPS.',
+      'Análisis de requerimientos y pruebas funcionales, smoke, de regresión e integración en el sector salud (incapacidades médicas y afiliación EPS), con automatización en Playwright para generar data de prueba y validar reglas de negocio.',
+    keyHighlights: [
+      'Automatización de pruebas en Playwright para generar data de prueba y validar reglas de negocio.',
+      'Ejecución y mantenimiento de casos de prueba funcionales, smoke, regresión e integración.',
+      'Pruebas de incapacidades médicas y contratos de afiliación EPS.',
+    ],
+    tech: ['Playwright', 'Postman', 'SoapUI', 'Azure DevOps'],
+    // A full-only highlight: kept in content, never rendered on the card.
+    fullOnlyHighlight: 'Análisis de requerimientos funcionales para el diseño de casos de prueba.',
   },
   {
     company: 'Manpower Group',
+    sectors: ['Banca'],
     summary:
-      'Automatización de pruebas con Serenity BDD, Cucumber y Jenkins para transferencias internacionales y créditos en app móvil y web, con datos de prueba vía SQL.',
-    highlight: 'Automatización con Serenity BDD, Java, Cucumber y Jenkins.',
+      'Automatización de pruebas con Serenity BDD, Java, Cucumber y Jenkins para transferencias internacionales y créditos de libre inversión en app móvil y web, con data de prueba vía SQL e integración con COBIS.',
+    keyHighlights: [
+      'Automatización de pruebas con Serenity BDD, Java, Cucumber y Jenkins.',
+      'Generación de data de prueba con SQL y pruebas de integración con COBIS.',
+      'Pruebas funcionales, smoke, regresión e integración de transferencias internacionales y créditos de libre inversión en app móvil y web.',
+    ],
+    tech: ['Serenity BDD', 'Java', 'Cucumber', 'Jenkins', 'SQL', 'COBIS', 'Trello', 'Google Suite'],
+    fullOnlyHighlight: 'Registro, documentación y seguimiento de defectos en Google Suite y Trello.',
   },
   {
     company: 'SQA S.A.',
+    sectors: ['Banca', 'Telecomunicaciones'],
     summary:
-      'Pruebas funcionales, de integración y de servicios REST/SOAP para banca y telecomunicaciones (Dale!, Movistar), con SQL, Jira y AWS DynamoDB.',
-    highlight: 'Participación en equipos ágiles bajo Scrum.',
+      'Validación de APIs REST y SOAP con Postman y SoapUI, y pruebas funcionales, de regresión e integración para Dale! (tarjeta de crédito, transferencias, IVR) y Movistar, con SQL, AWS DynamoDB, Jira y Scrum.',
+    keyHighlights: [
+      'Validación de servicios REST y SOAP con Postman y SoapUI.',
+      'Generación de data de prueba con SQL y pruebas de integración con AWS DynamoDB.',
+      'Pruebas de gestión de tarjeta de crédito, transferencias e IVR en App Dale! y web, en equipos ágiles bajo Scrum.',
+    ],
+    tech: ['REST', 'SOAP', 'Postman', 'SoapUI', 'SQL', 'Jira', 'AWS DynamoDB', 'Scrum'],
+    fullOnlyHighlight: 'Registro, documentación y seguimiento de defectos en Jira.',
   },
 ];
 
-test('each experience entry shows its summary and tech tags, not the highlights list', async ({
+test('each experience entry shows sectors, summary, 3 key highlights and tech tags, not the full highlights', async ({
   page,
 }) => {
   const entries = page.locator('section#experiencia').getByTestId('experience-entry');
-  await expect(entries).toHaveCount(experienceSummaries.length);
-  for (const [index, { company, summary, highlight }] of experienceSummaries.entries()) {
+  await expect(entries).toHaveCount(experienceEntries.length);
+  for (const [index, entryData] of experienceEntries.entries()) {
+    const { company, sectors, summary, keyHighlights, tech, fullOnlyHighlight } = entryData;
     const entry = entries.nth(index);
     await expect(entry).toContainText(company);
+    await expect(entry.getByRole('list', { name: 'Sectores' }).getByRole('listitem')).toHaveText(
+      sectors,
+    );
     await expect(entry.getByText(summary, { exact: true })).toBeVisible();
-    await expect(entry.getByRole('list', { name: 'Tecnologías' })).toBeVisible();
-    await expect(entry).not.toContainText(highlight);
-    // The only list items allowed inside a card are the tech tags.
-    await expect(entry.locator('li:not([aria-label="Tecnologías"] > li)')).toHaveCount(0);
+    const keyList = entry.getByTestId('experience-key-highlights');
+    await expect(keyList).toBeVisible();
+    await expect(keyList.getByRole('listitem')).toHaveText(keyHighlights);
+    await expect(entry.getByRole('list', { name: 'Tecnologías' }).getByRole('listitem')).toHaveText(
+      tech,
+    );
+    await expect(entry).not.toContainText(fullOnlyHighlight);
+    // The only list items allowed inside a card are sectors, key highlights and tech tags.
+    await expect(
+      entry.locator(
+        'li:not([aria-label="Sectores"] > li):not([data-testid="experience-key-highlights"] > li):not([aria-label="Tecnologías"] > li)',
+      ),
+    ).toHaveCount(0);
   }
 });
 
